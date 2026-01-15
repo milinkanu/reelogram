@@ -19,9 +19,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: "User already exists" }, { status: 400 });
         }
 
-        const hashedPassword = await bcrypt.hash(password, 10);
-
-        const newUser = await User.create({ email, password: hashedPassword });
+        const newUser = await User.create({ email, password });
 
         return NextResponse.json({ message: "User created successfully" }, { status: 201 });
     } catch (error) {

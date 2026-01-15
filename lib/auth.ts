@@ -41,7 +41,10 @@ export const authOptions: NextAuthOptions = {
                     };
 
                 } catch (error) {
-                    console.error(error);
+                    console.error("Auth error:", error);
+                    if (error instanceof Error) {
+                        throw error;
+                    }
                     throw new Error("Internal Server Error");
                 }
             }
@@ -61,7 +64,7 @@ export const authOptions: NextAuthOptions = {
             return session;
         },
     },
-    pages:{
+    pages: {
         signIn: "/login",
         error: "/login"
     },
